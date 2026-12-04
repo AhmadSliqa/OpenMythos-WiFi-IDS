@@ -1,0 +1,7 @@
+configuration,shapes,elements,bytes,ratio_vs_gqa8,source
+GQA (8 KV heads),"{'k': (2, 16, 8, 32), 'v': (2, 16, 8, 32)}",16384,65536,1.000,measured
+GQA (4 KV heads),"{'k': (2, 16, 4, 32), 'v': (2, 16, 4, 32)}",8192,32768,0.500,measured
+GQA (2 KV heads),"{'k': (2, 16, 2, 32), 'v': (2, 16, 2, 32)}",4096,16384,0.250,measured
+GQA (1 KV head),"{'k': (2, 16, 1, 32), 'v': (2, 16, 1, 32)}",2048,8192,0.125,measured
+MLA as implemented,"{'c_kv': (2, 16, 32), 'k_rope': (2, 16, 8, 16)}",5120,20480,0.312,measured
+"MLA with shared k-rope (computed, NOT run)","c_kv (2, 16, 32) + k_rope (2, 16, 1, 16)",1536,6144,0.094,computed

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Detection results on synthetic 802.11 windows (percent; mean $\pm$ std over 3 trainings). Stealth = low-rate attacks not seen in training.}
+\label{tab:ids}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrcccc}
+\toprule
+Detector & Params & Macro-F1 & False alarm & Recall D/R & Stealth recall D/R\\
+\midrule
+Rule-based & 0 & 94.5 & 8.9 & 97.7 / 98.9 & 31.7 / 20.6\\
+Transformer & 134,851 & 99.6 $\pm$ 0.0 & 0.3 $\pm$ 0.2 & 99.7 / 99.4 & 55.9 / 90.3\\
+OpenMythos & 135,381 & 99.9 $\pm$ 0.1 & 0.1 $\pm$ 0.0 & 99.9 / 99.9 & 69.0 / 94.9\\
+\bottomrule
+\end{tabular}}
+\end{table}

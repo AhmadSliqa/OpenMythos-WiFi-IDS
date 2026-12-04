@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{CPU latency in ms, mean $\pm$ std over 10 runs (batch 1, prefill $T{=}32$, decode with 16-token prompt).}
+\label{tab:bench}
+\begin{tabular}{lcc}
+\hline
+Model & Prefill (ms) & Decode (ms/token) \\
+\hline
+Baseline (stacked) & 12.80 $\pm$ 0.62 & 9.90 $\pm$ 0.20 \\
+OpenMythos, 1 loop & 5.33 $\pm$ 0.18 & 6.12 $\pm$ 0.29 \\
+OpenMythos, 2 loops & 8.54 $\pm$ 0.96 & 9.10 $\pm$ 0.28 \\
+OpenMythos, 4 loops & 10.53 $\pm$ 0.35 & 15.20 $\pm$ 0.20 \\
+\hline
+\end{tabular}
+\end{table}

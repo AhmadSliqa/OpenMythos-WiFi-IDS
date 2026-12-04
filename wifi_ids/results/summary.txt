@@ -1,0 +1,21 @@
+====================================================================================================
+SUMMARY  (3 seed(s), 10 epochs, train/test windows 3000/3000)
+====================================================================================================
+detector        params      macro-F1   false alarm    Deauth rec     Rogue rec  stealth Deauth  stealth Rogue
+Rule-based           0     94.5± 0.0      8.9± 0.0     97.7± 0.0     98.9± 0.0       31.7± 0.0      20.6± 0.0
+Transformer    134,851     99.6± 0.0      0.3± 0.2     99.7± 0.4     99.4± 0.3       55.9±30.8      90.3± 4.7
+OpenMythos     135,381     99.9± 0.1      0.1± 0.0     99.9± 0.1     99.9± 0.0       69.0± 8.7      94.9± 2.6
+
+rule thresholds (tuned on training data): deauth >= 10 frames/s, unknown-BSSID beacons >= 6/s
+
+OpenMythos: test-time loops (trained with 4 loops)
+ loops asked   loops run        macro-F1    stealth macro-F1
+           1         1.0       99.9± 0.1           89.7± 2.7
+           2         2.0       99.9± 0.1           89.9± 2.0
+           3         3.0       99.9± 0.1           90.0± 2.0
+           4         4.0       99.9± 0.1           90.1± 1.9
+           6         5.4       99.9± 0.1           90.1± 1.9
+           8         6.5       99.9± 0.1           90.1± 1.9
+          12         6.8       99.9± 0.1           90.1± 1.9
+
+training time per model (s): OpenMythos 143, Transformer 31

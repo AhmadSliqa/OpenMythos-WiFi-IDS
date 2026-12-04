@@ -1,0 +1,12 @@
+section,label,n,mean_ms,std_ms,median_ms,min_ms,max_ms,cv_percent
+prefill,Baseline (stacked) [seq=32],10,12.803,0.621,12.535,12.400,14.440,4.9
+prefill,"OpenMythos, 1 loop [seq=32]",10,5.331,0.182,5.425,5.010,5.480,3.4
+prefill,"OpenMythos, 2 loops [seq=32]",10,8.538,0.964,8.385,7.840,11.160,11.3
+prefill,"OpenMythos, 4 loops [seq=32]",10,10.533,0.354,10.700,9.990,10.890,3.4
+decode,Baseline (stacked),10,9.905,0.201,9.980,9.620,10.130,2.0
+decode,"OpenMythos, 1 loop",10,6.125,0.293,5.990,5.850,6.730,4.8
+decode,"OpenMythos, 2 loops",10,9.099,0.276,9.040,8.850,9.770,3.0
+decode,"OpenMythos, 4 loops",10,15.202,0.204,15.150,14.960,15.570,1.3
+depth,loops=1,10,4.896,0.262,4.860,4.630,5.420,5.4
+depth,loops=2,10,8.595,0.869,8.405,7.930,10.900,10.1
+depth,loops=4,10,10.201,0.466,10.125,9.730,11.210,4.6

@@ -1,0 +1,56 @@
+======================================================================
+1) Where does float32 round A to exactly 1.0 ?   (x = log_dt + log_A)
+======================================================================
+float32 epsilon                : 1.19209290e-07
+largest float32 below 1.0      : 0.999999881
+A_original == 1.0 for x <      : -17.328   (theory: ln(2^-25) = -17.329; float32 spacing just below 1.0 is eps/2)
+
+       x     A original     1-A (orig)      A patched  1-A (patched)
+   -20.0    1.000000000      0.000e+00    0.999999881      1.192e-07
+   -18.0    1.000000000      0.000e+00    0.999999881      1.192e-07
+   -16.7    0.999999940      5.960e-08    0.999999881      1.192e-07
+   -16.5    0.999999940      5.960e-08    0.999999881      1.192e-07
+   -14.0    0.999999166      8.345e-07    0.999999166      8.345e-07
+   -10.0    0.999954581      4.542e-05    0.999954581      4.542e-05
+    -5.0    0.993284702      6.715e-03    0.993284702      6.715e-03
+     0.0    0.367879450      6.321e-01    0.367879450      6.321e-01
+
+======================================================================
+2) Which get_A() does YOUR repo copy contain?
+======================================================================
+repo get_A().max() at log_A=-20, log_dt=0 : 0.9999998807907104
+-> your open_mythos/main.py is PATCHED: capped strictly below 1.0
+
+======================================================================
+3) The failing unit test: ONE SGD step with lr = 1e3, repeated for 20 seeds
+======================================================================
+seeds tested                                   : 20
+max(A) == 1.0 with ORIGINAL formula            : 11/20
+max(A) == 1.0 with PATCHED formula             : 0/20
+A collapsed to 0.0 instead (gradient sign flip): 9/20
+example (seed 3): log_dt=-4569, mean log_A=-71 -> original max(A)=1.0, patched max(A)=0.9999998807907104
+The step is so large that the exponent is pushed to +-thousands and then clamped;
+which side it lands on depends on the sign of the gradient (data-dependent).
+
+======================================================================
+4) Linear part of the recurrence:  h <- A*h + B*e   (e=1, B=0.1, h0=0)
+   (the Transformer term is ignored here, as in the report)
+======================================================================
+
+case                                 h@4      h@16      h@64   fixed point    loops to 95%
+A = 0.3679 (default init)          0.155     0.158     0.158          0.16               3
+A = 0.90                           0.344     0.815     0.999          1.00              28
+A = 0.99                           0.394     1.485     4.744         10.00             298
+A = 1 - eps (patched cap)          0.400     1.600     6.400    838,860.80      25,130,022
+A = 1.0 (unpatched failure)        0.400     1.600     6.400          none           never
+A = 1.05 (unstable)                0.431     2.366    43.409          none           never
+
+HOW TO READ THIS
+ * The patch makes A strictly < 1 again (formal guarantee restored), but at
+   A = 1 - eps the fixed point is ~8e5 and ~2.5e7 loops are needed to settle,
+   so over the 4-64 loops used in practice it behaves like A = 1 (linear growth).
+ * So the cap fixes the strict inequality in float32; it does not make a
+   parameter value that extreme 'practically stable'.
+ * This only analyses the diagonal linear part of the recurrence with random
+   or default parameters. It does not prove stability of the full nonlinear
+   model, and no trained model was tested.
